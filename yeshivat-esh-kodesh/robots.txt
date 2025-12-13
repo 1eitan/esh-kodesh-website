@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://www.esh-kodesh.co.il/sitemap.xml
