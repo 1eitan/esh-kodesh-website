@@ -338,7 +338,7 @@ const App: React.FC = () => {
         <div className="container mx-auto px-4 flex justify-between items-center">
           <button onClick={() => handleNavClick('home')} className="flex items-center space-x-2 space-x-reverse group outline-none">
             <ImageWithFallback 
-              src="./images/logo.png" 
+              src="/images/logo.png" 
               alt="לוגו ישיבת אש קודש" 
               className="h-10 w-auto object-contain rounded-lg shadow-sm group-hover:rotate-6 transition-transform duration-300"
               fallbackText="אש קודש"
@@ -397,7 +397,7 @@ const App: React.FC = () => {
             >
               <div className="p-6 border-b border-slate-100 flex justify-between items-center bg-slate-50/50">
                  <div className="flex items-center gap-3">
-                   <ImageWithFallback src="./images/logo.png" alt="logo" className="h-10 w-auto" />
+                   <ImageWithFallback src="/images/logo.png" alt="logo" className="h-10 w-auto" />
                    <span className="font-black text-xl text-blue-900">אש קודש</span>
                  </div>
                  <button 
@@ -611,7 +611,7 @@ const App: React.FC = () => {
                           className="w-full h-auto object-cover aspect-video" 
                           poster="https://placehold.co/800x600/1F3A60/FFFFFF?text=%D7%97%D7%95%D7%95%D7%99%D7%99%D7%AA+%D7%94%D7%99%D7%A9%D7%99%D7%91%D7%94"
                         >
-                          <source src="./videos/video2.mp4" type="video/mp4" />
+                          <source src="/videos/video1.mp4" type="video/mp4" />
                           הדפדפן שלך לא תומך בווידאו.
                         </video>
                        <div className="absolute top-4 right-4 z-20">
@@ -643,7 +643,7 @@ const App: React.FC = () => {
                  <div className="shrink-0 relative z-10 group">
                     <div className="absolute inset-0 bg-yellow-400 rounded-full blur-2xl opacity-20 scale-110 group-hover:scale-125 transition-transform duration-500"></div>
                     <ImageWithFallback 
-                        src="./images/rav_vazana.jpg" 
+                        src="/images/rav_vazana.jpg" 
                         alt="הרב אברהם ואזאנא" 
                         className="w-56 h-56 rounded-full object-cover border-8 border-white shadow-2xl relative z-10"
                         fallbackText="הרב"
@@ -767,10 +767,10 @@ const App: React.FC = () => {
                    <div 
                      key={num} 
                      className="group relative rounded-2xl overflow-hidden shadow-lg cursor-pointer bg-slate-100 aspect-[4/3] hover-card-lift transition-all duration-300"
-                     onClick={() => setModalImage({ src: `./images/${num}.jpg`, alt: `תמונה ${num}` })}
+                     onClick={() => setModalImage({ src: `/images/${num}.jpg`, alt: `תמונה ${num}` })}
                    >
                      <ImageWithFallback 
-                       src={`./images/${num}.jpg`}
+                       src={`/images/${num}.jpg`}
                        alt={`תמונה ${num}`}
                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                        fallbackText={`גלריה ${num}`}
@@ -924,7 +924,7 @@ const App: React.FC = () => {
       <footer className="bg-slate-950 text-slate-400 py-12 text-center border-t border-slate-900">
         <div className="container mx-auto px-4">
            <div className="flex items-center justify-center gap-2 mb-8 opacity-50 grayscale hover:grayscale-0 transition-all">
-              <ImageWithFallback src="./images/logo.png" alt="logo" className="h-8 w-auto" />
+              <ImageWithFallback src="/images/logo.png" alt="logo" className="h-8 w-auto" />
               <span className="font-bold text-xl text-white">אש קודש</span>
            </div>
            <div className="flex flex-wrap justify-center gap-6 mb-8 text-sm font-medium">
