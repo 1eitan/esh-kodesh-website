@@ -1,6 +1,74 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Menu, X, ChevronDown, Check, Copy, Phone, ExternalLink, Users, BookOpen, Home, Smartphone, ArrowDown, ArrowUp, Send, Quote, UserCircle, MapPin, PlayCircle } from 'lucide-react';
-import { SEDER_DATA, FAQ_DATA, SederKey, Testimonial } from './types';
+
+// --- Type Definitions & Data (Inlined for stability) ---
+
+interface FAQItem {
+  id: string;
+  question: string;
+  answer: string;
+}
+
+interface SederDetail {
+  time: string;
+  activity: string;
+}
+
+interface Seder {
+  title: string;
+  subtitle: string;
+  details: SederDetail[];
+}
+
+interface Testimonial {
+  id: number;
+  content: string;
+  author: string;
+  role: string;
+}
+
+type SederKey = 'morning' | 'afternoon' | 'evening';
+
+const SEDER_DATA: Record<SederKey, Seder> = {
+  morning: {
+      title: "סדר בוקר: גמרא בעיון מעמיק", 
+      subtitle: "לימוד גמרא בעיון מעמיק והכנה לחיי מעשה",
+      details: [
+          { time: "7:30", activity: "תפילת שחרית" },
+          { time: "9:00 - 10:30", activity: "סדר עיון: גמרא" }, 
+          { time: "11:00", activity: "שיעור כללי" }
+      ]
+  },
+  afternoon: {
+      title:  "סדר צהריים: לימודי תיכון והשלמת בגרות",
+      subtitle: "לימודי בקיאות והכנה מקצועית לבגרויות",
+      details: [
+          { time: "12:30", activity: "תפילת מנחה" },
+          { time: "13:40 - 15:00", activity: "לימוד בקיאות והלכה" }, 
+          { time: "15:20 - 18:30", activity: "לימודי תיכון מורחבים והכנה מלאה לבחינות הבגרות" }
+      ]
+  },
+  evening: {
+      title: "סדר ערב: הלכה ודיבוק חברים", 
+      subtitle: "הלכה ולימוד מתוך שמחה ודיבוק חברים",
+      details: [
+          { time: "20:00", activity: "תפילת ערבית" },
+          { time: "20:30 - 22:00", activity: "סדר הלכה ולימוד מוסר" },
+          { time: "22:00", activity: "לימוד חבורות" }
+      ]
+  }
+};
+
+const FAQ_DATA: FAQItem[] = [
+  { id: 'faq1', question: 'האם הישיבה היא ישיבת פנימייה?', answer: 'כן, הישיבה פועלת במתכונת פנימייה מלאה, המאפשרת לתלמידים לחוות חיי קהילה תורניים שלמים. הפנימייה מספקת סביבה חמה, תומכת ומפוקחת לכל אורך ימות השבוע.' },
+  { id: 'faq2', question: 'איזו תעודת בגרות ניתן להשלים בישיבה?', answer: 'התלמידים ניגשים לבחינות בגרות מלאות ואיכותיות, כולל 4-5 יחידות במקצועות הליבה (מתמטיקה ואנגלית), ולמעוניינים גם מגמת פיזיקה או מדעי המחשב. התוכנית מותאמת באופן אישי לכל תלמיד.' },
+  { id: 'faq3', question: 'איך מתבצע תהליך הקבלה לישיבה?', answer: 'תהליך הקבלה כולל ראיון אישי עם ראש הישיבה, מבחן קבלה תורני וכללי, וקבלת המלצות. אנו מחפשים תלמידים בעלי רצון להתמדה ויראת שמים. ההרשמה לכיתה ט\' בעיצומה!' },
+  { id: 'faq4', question: 'מהם שכר הלימוד ועלויות הפנימייה?', answer: 'שכר הלימוד והפנימייה מסובסדים. לפרטים מדויקים אודות עלויות והסדרי תשלום, יש ליצור קשר ישירות עם מנהל הישיבה בטלפון 052-5665496.' },
+  { id: 'faq5', question: 'היכן הישיבה ממוקמת ומה לגבי תחבורה?', answer:'הישיבה ממוקמת בשכונה מרכזית בבאר שבע (רחוב התלמוד 2). יש גישה נוחה לתחבורה ציבורית (תחנת רכבת מרכז/אוטובוסים).' },
+  { id: 'faq6', question: 'האם מותר להשתמש בסמארטפון או מכשיר אינטרנט בישיבה?', answer: 'כחלק מחזון הישיבה לשמירה על קדושת הזמן ומיקוד מלא בלימוד, השימוש במכשירי סמארטפון או מכשירים עם גישה לאינטרנט אסור לחלוטין. התלמידים מורשים להחזיק טלפון כשר (מכשיר נוקיה פשוט) . זהו יסוד משמעותי בסדר היום הרוחני שלנו.' }
+];
+
+// --- Components ---
 
 const Reveal = ({ children, delay = 0, className = "" }: { children: React.ReactNode, delay?: number, className?: string }) => {
   const ref = useRef<HTMLDivElement>(null);
@@ -99,29 +167,42 @@ const App: React.FC = () => {
   const [scrolled, setScrolled] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
   
+  // Throttle the scroll event listener to improve performance
   useEffect(() => {
+    let timeoutId: number | null = null;
+
     const handleScroll = () => {
-      const isScrolled = window.scrollY > 20;
-      setScrolled(isScrolled);
-      setShowScrollTop(window.scrollY > 500);
-      
-      const sections = ['home', 'features', 'about', 'rabbis', 'sedarim', 'testimonials', 'faq', 'gallery', 'video-tour', 'donate', 'contact'];
-      let current = '';
-      
-      for (const section of sections) {
-        const element = document.getElementById(section);
-        if (element) {
-          const rect = element.getBoundingClientRect();
-          if (rect.top <= 150 && rect.bottom >= 150) {
-            current = section;
+      if (timeoutId) return;
+
+      timeoutId = window.setTimeout(() => {
+        const isScrolled = window.scrollY > 20;
+        setScrolled(isScrolled);
+        setShowScrollTop(window.scrollY > 500);
+        
+        const sections = ['home', 'features', 'about', 'rabbis', 'sedarim', 'testimonials', 'faq', 'gallery', 'video-tour', 'donate', 'contact'];
+        let current = '';
+        
+        for (const section of sections) {
+          const element = document.getElementById(section);
+          if (element) {
+            const rect = element.getBoundingClientRect();
+            // Checking intersection with a slightly larger range
+            if (rect.top <= 200 && rect.bottom >= 150) {
+              current = section;
+            }
           }
         }
-      }
-      if (current) setActiveSection(current);
+        if (current) setActiveSection(current);
+        
+        timeoutId = null;
+      }, 100); // 100ms throttle
     };
 
     window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      if (timeoutId) window.clearTimeout(timeoutId);
+    };
   }, []);
 
   const handleNavClick = (sectionId: string) => {
@@ -135,12 +216,49 @@ const App: React.FC = () => {
   };
 
   const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText('160164');
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch (err) {
-      console.error('Failed to copy!', err);
+    const textToCopy = '160164';
+    
+    // Fallback function for when Clipboard API fails or is unavailable
+    const fallbackCopyText = (text: string) => {
+      const textArea = document.createElement("textarea");
+      textArea.value = text;
+      
+      // Ensure element is not visible but part of DOM
+      textArea.style.position = "fixed";
+      textArea.style.left = "-9999px";
+      textArea.style.top = "0";
+      document.body.appendChild(textArea);
+      
+      textArea.focus();
+      textArea.select();
+
+      try {
+        const successful = document.execCommand('copy');
+        if (successful) {
+           setCopied(true);
+           setTimeout(() => setCopied(false), 2000);
+        } else {
+           console.error('Fallback: Copy command failed');
+        }
+      } catch (err) {
+        console.error('Fallback: Oops, unable to copy', err);
+      }
+      
+      document.body.removeChild(textArea);
+    };
+
+    // Try standard API first
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        try {
+            await navigator.clipboard.writeText(textToCopy);
+            setCopied(true);
+            setTimeout(() => setCopied(false), 2000);
+        } catch (err) {
+            console.warn('Clipboard API failed, trying fallback', err);
+            fallbackCopyText(textToCopy);
+        }
+    } else {
+        fallbackCopyText(textToCopy);
     }
   };
 
