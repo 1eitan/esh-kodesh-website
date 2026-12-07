@@ -31,14 +31,17 @@
   <meta property="og:url" content="https://esh-kodesh.web.app/" />
   <meta property="og:title" content="ישיבת אש קודש - באר שבע" />
   <meta property="og:site_name" content="ישיבת אש קודש" />
-  <meta property="og:image" content="https://esh-kodesh.web.app/images/image.webp" />
+  <meta property="og:image" content="https://esh-kodesh.web.app/images/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="בניין ישיבת אש קודש בבאר שבע" />
   <meta property="og:locale" content="he_IL" />
   <meta property="og:description" content="מקום לגדול בו באמונה ובשמחה. הצטרפו למשפחת אש קודש." />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="ישיבת אש קודש - באר שבע" />
   <meta name="twitter:description" content="מקום לגדול בו באמונה ובשמחה. הצטרפו למשפחת אש קודש." />
-  <meta name="twitter:image" content="https://esh-kodesh.web.app/images/image.webp" />
+  <meta name="twitter:image" content="https://esh-kodesh.web.app/images/og-image.jpg" />
 
   <script type="application/ld+json">
   [
@@ -2651,14 +2654,13 @@
 
 /* מובייל: פיל זכוכית עם כל הקישורים בשורה + הירו קומפקטי + סטטיסטיקות 4 בשורה (כמו האתר החדש) */
 @media (max-width: 768px) {
-  #openMobileMenu { display: none !important; }
+  #openMobileMenu { display: inline-flex !important; align-items: center; justify-content: center; flex-shrink: 0; }
+  #desktopNav { display: none !important; }
   #mainHeader .container { padding: 0 0.5rem; }
   #mainHeader .header-content { padding: 0.35rem 0; gap: 6px; }
   #mainHeader .logo-text { display: none; }
   #mainHeader .logo-section img { width: 22px; height: auto; }
-  #desktopNav { display: flex !important; gap: 2px; flex: 1; min-width: 0; justify-content: center; align-items: center; overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none; }
-  #desktopNav::-webkit-scrollbar { display: none; }
-  #desktopNav button { padding: 4px 4.5px; font-size: 0.6rem; font-weight: 600; white-space: nowrap; flex-shrink: 0; }
+  #mainHeader .header-content { justify-content: space-between; }
   .hero-container { min-height: min(90vh, 600px); padding: 2rem 0 5rem; }
   .hero-tag { margin-bottom: 1rem; }
   .hero-main { margin-bottom: 0.75rem; }
@@ -2672,6 +2674,16 @@
   .stat-label { font-size: 0.6rem; line-height: 1.25; }
 }
 
+
+/* נגישות: ניגודיות צבעים וכפתור חיוג ראשי */
+.day-tl-time { color: var(--accent-light); }
+.required-mark, .form-card .required-mark { color: #b45309; }
+.btn-secondary { background: rgba(15, 23, 42, 0.5); border-color: rgba(255, 255, 255, 0.55); }
+.contact-action-call { font-size: 1.25rem; padding: 1.15rem 1.5rem; color: #0f172a; }
+.mobile-menu-call { margin: 0 0 0.75rem; }
+#floating-contact-btn { text-decoration: none; }
+.video-caption { text-align: center; max-width: 900px; margin: 1rem auto 0; color: var(--text-base); }
+.video-caption strong { display: block; color: var(--text-dark); font-size: 1.1rem; }
 </style>
   <script type="application/ld+json">
   {
@@ -2726,6 +2738,7 @@
         <nav class="flex-1 overflow-y-auto py-6 px-4 space-y-2" id="mobileNavList" aria-label="תפריט נייד"></nav>
 
         <div class="p-6 border-t border-slate-100 bg-slate-50">
+          <a href="tel:0528308222" class="contact-action-btn contact-action-call mobile-menu-call"><span aria-hidden="true">📞</span> חייגו למשרד</a>
           <p class="text-center text-xs text-slate-400 mt-4">© ישיבת אש קודש</p>
         </div>
       </div>
@@ -2746,16 +2759,16 @@
     </svg>
   </div>
 
-  <button
+  <a
     id="floating-contact-btn"
-    data-nav="contact"
+    href="tel:0528308222"
     class="floating-btn"
-    aria-label="צור קשר להרשמה">
+    aria-label="חייגו למשרד הישיבה, 052-8308222">
     <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498A1 1 0 0121 18.72V22a2 2 0 01-2 2h-1C9.163 24 2 16.837 2 8V7a2 2 0 011-1.732V5z" />
     </svg>
-    <span>צור קשר</span>
-  </button>
+    <span>חייגו למשרד</span>
+  </a>
 
   <button
     id="scrollTopBtn"
@@ -2926,6 +2939,7 @@
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
           </button>
         </div>
+        <p class="video-caption reveal"><strong>סיור בישיבת אש קודש</strong>סרטון סיור בישיבה בבאר שבע.</p>
 
         <div class="about-more reveal" style="max-width: 900px; margin: 2.5rem auto 0;">
           <p>
@@ -3147,6 +3161,29 @@
 
               <div class="form-grid">
                 <div class="form-group">
+                  <label for="current_grade">כיתה נוכחית</label>
+                  <select id="current_grade" name="כיתה נוכחית">
+                    <option value="">בחרו כיתה</option>
+                    <option value="ח">כיתה ח'</option>
+                    <option value="ט">כיתה ט'</option>
+                    <option value="י">כיתה י'</option>
+                    <option value="יא">כיתה י"א</option>
+                    <option value="אחר">אחר</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="school_year">שנת לימודים מבוקשת</label>
+                  <select id="school_year" name="שנת לימודים מבוקשת">
+                    <option value="">בחרו שנה</option>
+                    <option value="תשפ&quot;ח (ספטמבר 2027)">תשפ"ח (ספטמבר 2027)</option>
+                    <option value="תשפ&quot;ז (הצטרפות במהלך השנה)">תשפ"ז (הצטרפות במהלך השנה)</option>
+                    <option value="עדיין לא ידוע">עדיין לא ידוע</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-grid">
+                <div class="form-group">
                   <label for="current_school">מוסד לימודים נוכחי</label>
                   <input type="text" id="current_school" name="מוסד לימודים נוכחי" placeholder="בית ספר נוכחי">
                 </div>
@@ -3161,9 +3198,22 @@
                 </div>
               </div>
 
-              <div class="form-group">
-                <label for="city">עיר מגורים</label>
-                <input type="text" id="city" name="עיר מגורים" placeholder="הכנס עיר">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="city">עיר מגורים</label>
+                  <input type="text" id="city" name="עיר מגורים" placeholder="הכנס עיר">
+                </div>
+                <div class="form-group">
+                  <label for="heard_from">איך שמעתם עלינו?</label>
+                  <select id="heard_from" name="איך שמעו עלינו">
+                    <option value="">בחרו אפשרות</option>
+                    <option value="חבר או מכר">חבר או מכר</option>
+                    <option value="תלמיד או בוגר בישיבה">תלמיד או בוגר בישיבה</option>
+                    <option value="חיפוש בגוגל">חיפוש בגוגל</option>
+                    <option value="רשתות חברתיות">רשתות חברתיות</option>
+                    <option value="אחר">אחר</option>
+                  </select>
+                </div>
               </div>
 
               <div class="form-group">
@@ -3636,6 +3686,16 @@
     }
 
     const GALLERY_COUNT = 7;
+    const GALLERY_ALTS = [
+      '',
+      'תלמידי הישיבה מצטלמים יחד בפעילות חוץ בערב',
+      'תלמידים מצטלמים יחד ליד שולחן עם נר בהתוועדות',
+      'תלמידים לומדים בבית המדרש של הישיבה',
+      'תלמידים מתאספים סביב שולחן עם נר בשירה ובשמחה',
+      'תלמידים יושבים יחד לסעודה בחוץ בערב',
+      'לימוד בחברותא בבית המדרש בין ארונות הספרים',
+      'תלמידים מתאספים בבית הכנסת של הישיבה'
+    ];
 
     function initGallery() {
       const grid = document.querySelector('#gallery .gallery-grid');
@@ -3644,9 +3704,9 @@
         const card = document.createElement('button');
         card.type = 'button';
         card.className = 'gallery-item reveal-zoom';
-        card.setAttribute('aria-label', `הגדל תמונה ${i} מתוך גלריית הישיבה`);
+        card.setAttribute('aria-label', `הגדל תמונה ${i} מתוך ${GALLERY_COUNT}: ${GALLERY_ALTS[i]}`);
         card.innerHTML = `
-          <img decoding="async" src="images/${i}.webp" alt="" loading="eager">
+          <img decoding="async" src="images/${i}.webp" alt="${GALLERY_ALTS[i]}" loading="lazy">
           <div class="gallery-overlay" aria-hidden="true"><span>🔍 הגדל</span></div>
         `;
         const imgEl = card.querySelector('img');
@@ -3670,7 +3730,7 @@
       modalImg.classList.add('is-fading');
       setTimeout(() => {
         modalImg.src = `images/${i}.webp`;
-        modalImg.alt = `תמונה ${i} מגלריית הישיבה`;
+        modalImg.alt = GALLERY_ALTS[i];
         modalImg.classList.remove('is-fading');
       }, 150);
     }
@@ -3680,7 +3740,7 @@
       currentGalleryIndex = i;
       const modalImg = document.getElementById('modalImageEl');
       modalImg.src = `images/${i}.webp`;
-      modalImg.alt = `תמונה ${i} מגלריית הישיבה`;
+      modalImg.alt = GALLERY_ALTS[i];
       const modal = document.getElementById('imageModal');
       modal.style.display = 'flex';
       document.body.style.overflow = 'hidden';
@@ -3864,7 +3924,8 @@
           const res = await fetch(FORMSPREE_URL, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } });
           if (res.ok) {
             localStorage.setItem('regFormLastSubmit', String(Date.now()));
-            showFormMessage(msg, 'success', 'נשלח בהצלחה! ניצור קשר בהקדם.');
+            showFormMessage(msg, 'success', 'תודה, ' + studentName + '! בקשת ההרשמה התקבלה בהצלחה. ניצור איתכם קשר בהקדם בטלפון או במייל שהשארתם. אפשר גם להתקשר למשרד: 052-8308222.');
+            msg.scrollIntoView({ behavior: 'smooth', block: 'center' });
             form.reset();
             form.querySelectorAll('.is-valid, .is-invalid').forEach(el => el.classList.remove('is-valid', 'is-invalid'));
             formRenderedAt = Date.now();
