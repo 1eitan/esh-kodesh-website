@@ -2684,6 +2684,47 @@
 #floating-contact-btn { text-decoration: none; }
 .video-caption { text-align: center; max-width: 900px; margin: 1rem auto 0; color: var(--text-base); }
 .video-caption strong { display: block; color: var(--text-dark); font-size: 1.1rem; }
+
+    /* Mobile spacing and floating-call placement: keep the hero title clear of the glass header. */
+    @media (max-width: 768px) {
+      #mainHeader { margin-bottom: 14px; }
+      .hero-container { margin-top: 0; padding-top: max(6.5rem, 16vh); }
+      #floating-contact-btn { transition: opacity 180ms ease, transform 180ms ease; }
+      #floating-contact-btn.is-obscured { opacity: 0; transform: translateY(12px); pointer-events: none; }
+    }
+
+    /* Extra movement is opt-in; keep the existing visual system and all content visible without JS. */
+    @media (prefers-reduced-motion: no-preference) {
+      .js .hero-content.reveal { transition-delay: 90ms; }
+      .js .hero-tag { animation: hero-chip-in 460ms cubic-bezier(.16,1,.3,1) both; }
+      .js .hero-main { animation: hero-title-in 640ms cubic-bezier(.16,1,.3,1) 90ms both; }
+      .js .hero-subtitle { animation: hero-fade-in 420ms ease-out 210ms both; }
+      .js .hero-tags .hero-tag-item { animation: hero-chip-in 420ms cubic-bezier(.16,1,.3,1) both; }
+      .js .hero-tags .hero-tag-item:nth-child(2) { animation-delay: 80ms; }
+      .js .hero-tags .hero-tag-item:nth-child(3) { animation-delay: 150ms; }
+      .js .hero-buttons .btn-primary { animation: hero-button-in 420ms cubic-bezier(.16,1,.3,1) 180ms both; }
+      .js .hero-buttons .btn-secondary { animation: hero-button-in 420ms cubic-bezier(.16,1,.3,1) 250ms both; }
+      .btn-primary, .btn-secondary, .contact-action-btn, #floating-contact-btn,
+      .faq-header, .gallery-item, .stat-item, .logo-section {
+        transition-property: transform, opacity, color, background-color, border-color;
+        transition-duration: 200ms;
+        transition-timing-function: cubic-bezier(.2,.7,.2,1);
+      }
+      .btn-primary:active, .btn-secondary:active, .contact-action-btn:active,
+      #floating-contact-btn:active, .faq-header:active { transform: scale(.97); }
+      @media (hover: hover) and (pointer: fine) {
+        .stat-item:hover { transform: translateY(-3px); }
+      }
+    }
+    @keyframes hero-chip-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes hero-title-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes hero-fade-in { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes hero-button-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    @media (prefers-reduced-motion: reduce) {
+      #floating-contact-btn.is-obscured { transition-duration: 0.01ms; }
+      .hero-tag, .hero-main, .hero-subtitle, .hero-tags .hero-tag-item, .hero-buttons .btn-primary, .hero-buttons .btn-secondary { animation: none !important; }
+      .btn-primary:active, .btn-secondary:active, .contact-action-btn:active, #floating-contact-btn:active, .faq-header:active { transform: none; }
+    }
 </style>
   <script type="application/ld+json">
   {
@@ -3210,7 +3251,6 @@
                     <option value="חבר או מכר">חבר או מכר</option>
                     <option value="תלמיד או בוגר בישיבה">תלמיד או בוגר בישיבה</option>
                     <option value="חיפוש בגוגל">חיפוש בגוגל</option>
-                    <option value="רשתות חברתיות">רשתות חברתיות</option>
                     <option value="אחר">אחר</option>
                   </select>
                 </div>
@@ -3520,6 +3560,7 @@
     }
 
     function initCardTilt() {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
       const cards = document.querySelectorAll('.feature-card, .testimonial-card');
       const maxTilt = 6;
 
@@ -4023,6 +4064,32 @@
       document.getElementById('scrollTopBtn').addEventListener('click', () => {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
+      // Hide the fixed call CTA only while it physically overlaps the stats or submit area on mobile.
+      const floatingCall = document.getElementById('floating-contact-btn');
+      if (floatingCall && window.matchMedia('(max-width: 768px)').matches) {
+        let overlapFrame = 0;
+        const updateFloatingCallVisibility = () => {
+          overlapFrame = 0;
+          const callRect = floatingCall.getBoundingClientRect();
+          const mobile = window.matchMedia('(max-width: 768px)').matches;
+          const contactSection = mobile ? document.getElementById('contact') : null;
+          const contactRect = contactSection?.getBoundingClientRect();
+          const contactInView = contactRect && contactRect.top < window.innerHeight && contactRect.bottom > 0;
+          const overlaps = Boolean(contactInView) || [...document.querySelectorAll('.stats-grid, #submitBtn')].some(target => {
+            const targetRect = target.getBoundingClientRect();
+            return targetRect.left < callRect.right && targetRect.right > callRect.left
+              && targetRect.top < callRect.bottom && targetRect.bottom > callRect.top;
+          });
+          floatingCall.classList.toggle('is-obscured', overlaps);
+        };
+        const scheduleOverlapCheck = () => {
+          if (!overlapFrame) overlapFrame = requestAnimationFrame(updateFloatingCallVisibility);
+        };
+        updateFloatingCallVisibility();
+        window.addEventListener('scroll', scheduleOverlapCheck, { passive: true, capture: true });
+        document.addEventListener('scroll', scheduleOverlapCheck, { passive: true, capture: true });
+        window.addEventListener('resize', scheduleOverlapCheck, { passive: true });
+      }
 
       const progressBar = document.getElementById('scrollProgressBar');
       function updateScrollProgress() {
