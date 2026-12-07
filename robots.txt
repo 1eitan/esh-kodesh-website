@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /favicon.ico
+
+Sitemap: https://esh-kodesh.web.app/sitemap.xml
