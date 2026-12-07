@@ -1,0 +1,1 @@
+{"hosting":{"site":"esh-kodesh","public":".","ignore":["firebase.json",".git/**","README.md","**/.*"],"headers":[{"source":"/(|index.html|style.css)","headers":[{"key":"Cache-Control","value":"no-cache, must-revalidate"}]}]}}

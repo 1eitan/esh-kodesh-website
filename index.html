@@ -82,7 +82,7 @@
   }
   </script>
 
-  <link href="style.css?v=20261025" rel="stylesheet">
+  <link href="style.css?v=20261208c" rel="stylesheet">
   
   <style>
     :root {
@@ -2726,60 +2726,83 @@
       .btn-primary:active, .btn-secondary:active, .contact-action-btn:active, #floating-contact-btn:active, .faq-header:active { transform: none; }
     }
 
-    /* Mobile: keep only the two navigation controls, each floating independently. */
-    @media (max-width: 768px) {
+    /* Mobile + tablet + phone "desktop mode" (<=1023px): no bar at all, two floating liquid-glass round buttons. */
+    @media (max-width: 1023px) {
       #mainHeader {
-        position: absolute;
-        inset: 14px 0 auto;
+        position: absolute !important;
+        inset: 14px 0 auto 0 !important;
         z-index: 80;
-        width: 100%;
-        max-width: none;
-        margin: 0;
-        padding: 0;
-        border-radius: 0;
-        background: transparent;
-        box-shadow: none;
-        backdrop-filter: none;
-        -webkit-backdrop-filter: none;
+        width: 100% !important;
+        max-width: none !important;
+        height: 0;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: 0 !important;
+        outline: 0 !important;
+        border-radius: 0 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
         pointer-events: none;
       }
+      #mainHeader::before, #mainHeader::after, #mainHeader .container::before, #mainHeader .container::after { content: none !important; }
       #mainHeader .container {
         width: 100%;
-        max-width: none;
+        max-width: none !important;
         margin: 0;
-        padding: 0 16px;
+        padding: 0 16px !important;
+        background: transparent !important;
+        border: 0 !important;
+        box-shadow: none !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
       }
       #mainHeader .header-content {
         width: 100%;
         justify-content: space-between;
-        padding: 0;
+        padding: 0 !important;
+        background: transparent !important;
+        border: 0 !important;
+        box-shadow: none !important;
         pointer-events: none;
       }
+      #mainHeader #desktopNav, #mainHeader .header-cta { display: none !important; }
       #mainHeader .logo-section,
       #mainHeader #openMobileMenu {
         display: inline-flex !important;
         align-items: center;
         justify-content: center;
-        width: 48px;
-        height: 48px;
-        min-width: 48px;
-        min-height: 48px;
-        padding: 10px;
-        border: 1px solid rgba(255, 255, 255, 0.72);
-        border-radius: 50%;
-        background: rgba(255, 255, 255, 0.82);
-        box-shadow: 0 4px 16px rgba(19, 41, 76, 0.18);
+        width: 52px;
+        height: 52px;
+        min-width: 52px;
+        min-height: 52px;
+        padding: 0 !important;
+        border: 1px solid rgba(255, 255, 255, 0.7) !important;
+        border-radius: 50% !important;
+        background: linear-gradient(145deg, rgba(255,255,255,0.78), rgba(255,255,255,0.46)) !important;
+        backdrop-filter: blur(18px) saturate(180%);
+        -webkit-backdrop-filter: blur(18px) saturate(180%);
+        box-shadow: 0 10px 28px rgba(19, 41, 76, 0.22), 0 2px 6px rgba(19, 41, 76, 0.12), inset 0 1px 0 rgba(255,255,255,0.95), inset 0 -1px 0 rgba(255,255,255,0.3);
+        color: #13294c;
         pointer-events: auto;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        transition: transform 220ms cubic-bezier(.2,.8,.2,1), box-shadow 220ms ease, background 220ms ease;
+        animation: fab-in 520ms cubic-bezier(.2,.8,.2,1) both;
       }
-      #mainHeader .logo-section img {
-        width: 25px;
-        height: 30px;
-        object-fit: contain;
-      }
-      #mainHeader .logo-text { display: none; }
-      #mainHeader #openMobileMenu:hover,
-      #mainHeader .logo-section:hover { opacity: 1; }
+      #mainHeader .logo-section { animation-delay: 80ms; }
+      #mainHeader .logo-section img { width: 28px; height: 34px; object-fit: contain; border-radius: 0; }
+      #mainHeader #openMobileMenu svg { width: 24px; height: 24px; }
+      #mainHeader .logo-text { display: none !important; }
+      #mainHeader #openMobileMenu:hover, #mainHeader .logo-section:hover { opacity: 1; transform: translateY(-2px) scale(1.04); box-shadow: 0 14px 34px rgba(19, 41, 76, 0.26), inset 0 1px 0 rgba(255,255,255,1); }
+      #mainHeader #openMobileMenu:active, #mainHeader .logo-section:active { transform: scale(0.92); box-shadow: 0 4px 12px rgba(19, 41, 76, 0.2), inset 0 1px 0 rgba(255,255,255,0.9); }
+      #mainHeader #openMobileMenu:focus-visible, #mainHeader .logo-section:focus-visible { outline: 3px solid #f5b301 !important; outline-offset: 3px; }
+      .hero-container { padding-top: max(6.5rem, 16vh); }
     }
+    a.skip-link { position: absolute !important; }
+    @keyframes fab-in { from { opacity: 0; transform: translateY(-10px) scale(0.85); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { #mainHeader .logo-section, #mainHeader #openMobileMenu { animation: none !important; transition: none !important; } }
 
 </style>
   <script type="application/ld+json">
