@@ -1556,9 +1556,6 @@
       .form-card .form-group { margin-bottom: 0.8rem; }
       .form-card .form-group label { margin-bottom: 0.3rem; }
       .optional-fields > summary { margin-bottom: 0.9rem; }
-      #floating-contact-btn { height: 48px; padding: 0 1rem; font-size: 0.88rem; bottom: 1rem; left: 1rem; border-width: 2px; }
-      #scrollTopBtn { width: 42px; height: 42px; bottom: 1rem; right: 1rem; }
-      #scrollTopBtn.is-obscured { opacity: 0; transform: translateY(12px); pointer-events: none; }
     }
     .form-card .form-group label {
       color: var(--text-base);
@@ -2719,8 +2716,10 @@
     @media (max-width: 768px) {
       #mainHeader { margin-bottom: 14px; }
       .hero-container { margin-top: 0; padding-top: max(6.5rem, 16vh); }
-      #floating-contact-btn { transition: opacity 180ms ease, transform 180ms ease; }
+      #floating-contact-btn { transition: opacity 180ms ease, transform 180ms ease; height: 48px; padding: 0 1rem; font-size: 0.88rem; bottom: 1rem; left: 1rem; border-width: 2px; }
       #floating-contact-btn.is-obscured { opacity: 0; transform: translateY(12px); pointer-events: none; }
+      #scrollTopBtn { width: 42px; height: 42px; bottom: 1rem; right: 1rem; }
+      #scrollTopBtn.is-obscured { opacity: 0; transform: translateY(12px); pointer-events: none; }
     }
 
     /* Extra movement is opt-in; keep the existing visual system and all content visible without JS. */
