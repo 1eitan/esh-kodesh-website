@@ -2716,7 +2716,9 @@
     @media (max-width: 768px) {
       #mainHeader { margin-bottom: 14px; }
       .hero-container { margin-top: 0; padding-top: max(6.5rem, 16vh); }
-      #floating-contact-btn { transition: opacity 180ms ease, transform 180ms ease; height: 48px; padding: 0 1rem; font-size: 0.88rem; bottom: 1rem; left: 1rem; border-width: 2px; }
+      #floating-contact-btn { transition: opacity 180ms ease, transform 180ms ease; width: 48px; height: 48px; padding: 0; bottom: 1rem; left: 1rem; border-width: 2px; border-radius: 50%; }
+      #floating-contact-btn span { display: none; }
+      #floating-contact-btn svg { margin: 0 !important; width: 20px; height: 20px; }
       #floating-contact-btn.is-obscured { opacity: 0; transform: translateY(12px); pointer-events: none; }
       #scrollTopBtn { width: 42px; height: 42px; bottom: 1rem; right: 1rem; }
       #scrollTopBtn.is-obscured { opacity: 0; transform: translateY(12px); pointer-events: none; }
