@@ -409,7 +409,7 @@
 
     .hero-content {
       position: relative;
-      z-index: 10;
+      z-index: 20;
       text-align: center;
       color: white;
       max-width: 900px;
@@ -1530,6 +1530,36 @@
       margin-bottom: 1.5rem;
     }
     .form-card .form-group { margin-bottom: 1.2rem; }
+
+    .optional-fields > summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.7rem 1rem;
+      margin-bottom: 1.2rem;
+      border: 1px dashed rgba(15, 23, 42, 0.3);
+      border-radius: 10px;
+      background: rgba(245, 158, 11, 0.07);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .optional-fields > summary::-webkit-details-marker { display: none; }
+    .optional-fields > summary .opt-chevron { transition: transform 0.25s ease; font-size: 0.8rem; }
+    .optional-fields[open] > summary .opt-chevron { transform: rotate(180deg); }
+
+    @media (max-width: 768px) {
+      .form-card { padding: 1.6rem 1.1rem; }
+      .form-card .form-group { margin-bottom: 0.8rem; }
+      .form-card .form-group label { margin-bottom: 0.3rem; }
+      .optional-fields > summary { margin-bottom: 0.9rem; }
+      #floating-contact-btn { height: 48px; padding: 0 1rem; font-size: 0.88rem; bottom: 1rem; left: 1rem; border-width: 2px; }
+      #scrollTopBtn { width: 42px; height: 42px; bottom: 1rem; right: 1rem; }
+      #scrollTopBtn.is-obscured { opacity: 0; transform: translateY(12px); pointer-events: none; }
+    }
     .form-card .form-group label {
       color: var(--text-base);
       font-size: 0.82rem;
@@ -2576,7 +2606,7 @@
   font-weight: 500;
 }
 .btn-primary { border-radius: 999px; padding: 13px 28px; font-size: 1rem; }
-.hero-buttons .btn-primary { background: #1d1d1f; color: #fff; box-shadow: none; }
+.hero-buttons .btn-primary { background: var(--accent); color: var(--text-dark); box-shadow: 0 8px 24px rgba(245, 158, 11, 0.35); }
 .hero-accent { background: linear-gradient(100deg, #7db3ff, #b49aff 55%, #ffa06b); -webkit-background-clip: text; background-clip: text; }
 #features h2.section-title { font-size: clamp(2rem, 4.6vw, 3.2rem); }
 #features .section-header { margin-bottom: 40px; }
@@ -2948,7 +2978,7 @@
         </div>
       </div>
 
-      <div class="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-white to-transparent z-10" aria-hidden="true"></div>
+      <div class="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-white to-transparent z-10" style="pointer-events: none;" aria-hidden="true"></div>
     </section>
 
     <!-- STATS SECTION -->
@@ -3279,6 +3309,8 @@
                 </div>
               </div>
 
+              <details class="optional-fields" id="optionalFields" open>
+                <summary><span>פרטים נוספים (לא חובה)</span><span class="opt-chevron" aria-hidden="true">▾</span></summary>
               <div class="form-grid">
                 <div class="form-group">
                   <label for="current_grade">כיתה נוכחית</label>
@@ -3339,6 +3371,7 @@
                 <label for="message">הערות נוספות</label>
                 <textarea id="message" name="הערות נוספות" placeholder="ספר לנו קצת על השאיפות שלך..." rows="3"></textarea>
               </div>
+              </details>
 
               <button type="submit" id="submitBtn" class="btn-primary" style="width: 100%; background: var(--accent); color: var(--text-dark); justify-content: center;">
                 <span class="btn-spinner" aria-hidden="true"></span>
@@ -4143,8 +4176,14 @@
       document.getElementById('scrollTopBtn').addEventListener('click', () => {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
+      // Collapse the optional registration fields by default on mobile only.
+      const optionalFields = document.getElementById('optionalFields');
+      if (optionalFields && window.matchMedia('(max-width: 768px)').matches) {
+        optionalFields.removeAttribute('open');
+      }
       // Hide the fixed call CTA only while it physically overlaps the stats or submit area on mobile.
       const floatingCall = document.getElementById('floating-contact-btn');
+      const scrollTopFloating = document.getElementById('scrollTopBtn');
       if (floatingCall && window.matchMedia('(max-width: 768px)').matches) {
         let overlapFrame = 0;
         const updateFloatingCallVisibility = () => {
@@ -4160,6 +4199,15 @@
               && targetRect.top < callRect.bottom && targetRect.bottom > callRect.top;
           });
           floatingCall.classList.toggle('is-obscured', overlaps);
+          if (scrollTopFloating) {
+            const topRect = scrollTopFloating.getBoundingClientRect();
+            const topOverlaps = [...document.querySelectorAll('.stats-grid, #submitBtn')].some(target => {
+              const targetRect = target.getBoundingClientRect();
+              return targetRect.left < topRect.right && targetRect.right > topRect.left
+                && targetRect.top < topRect.bottom && targetRect.bottom > topRect.top;
+            });
+            scrollTopFloating.classList.toggle('is-obscured', topOverlaps);
+          }
         };
         const scheduleOverlapCheck = () => {
           if (!overlapFrame) overlapFrame = requestAnimationFrame(updateFloatingCallVisibility);
