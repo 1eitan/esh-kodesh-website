@@ -2988,7 +2988,7 @@
         <div class="stats-grid reveal-zoom">
           <div class="stat-item">
             <div class="stat-icon" aria-hidden="true">👥</div>
-            <div class="stat-number" data-countup="80">80</div>
+            <div class="stat-number" data-countup="100">100</div>
             <div class="stat-label">תלמידים</div>
           </div>
 
@@ -3000,7 +3000,7 @@
 
           <div class="stat-item">
             <div class="stat-icon" aria-hidden="true">🏠</div>
-            <div class="stat-number" data-countup="100">100</div>
+            <div class="stat-number" data-countup="100" data-count-suffix="%">100%</div>
             <div class="stat-label">פנימייה מלאה</div>
           </div>
 
@@ -3648,13 +3648,14 @@
 
       const animateValue = (el, target) => {
         const duration = 1400;
+        const suffix = el.dataset.countSuffix || '';
         const start = performance.now();
         const step = (now) => {
           const progress = Math.min((now - start) / duration, 1);
           const eased = 1 - Math.pow(1 - progress, 3);
-          el.textContent = Math.round(eased * target);
+          el.textContent = `${Math.round(eased * target)}${suffix}`;
           if (progress < 1) requestAnimationFrame(step);
-          else el.textContent = target;
+          else el.textContent = `${target}${suffix}`;
         };
         requestAnimationFrame(step);
       };
